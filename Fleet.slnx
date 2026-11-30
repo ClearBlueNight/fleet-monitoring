@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Fleet.Api/Fleet.Api.csproj" />
+    <Project Path="src/Fleet.Application/Fleet.Application.csproj" />
+    <Project Path="src/Fleet.Contracts/Fleet.Contracts.csproj" />
+    <Project Path="src/Fleet.Domain/Fleet.Domain.csproj" />
+    <Project Path="src/Fleet.Infrastructure.Cassandra/Fleet.Infrastructure.Cassandra.csproj" />
+    <Project Path="src/Fleet.Infrastructure.Influx/Fleet.Infrastructure.Influx.csproj" />
+    <Project Path="src/Fleet.Infrastructure.Redis/Fleet.Infrastructure.Redis.csproj" />
+  </Folder>
+</Solution>
