@@ -1,5 +1,6 @@
 using Fleet.Infrastructure.Redis;
 using Fleet.Infrastructure.Cassandra;
+using Fleet.Infrastructure.Influx;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 
@@ -9,6 +10,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddOpenApi();
 builder.Services.AddRedisInfrastructure(builder.Configuration);
 builder.Services.AddCassandraInfrastructure(builder.Configuration);
+builder.Services.AddInfluxInfrastructure(builder.Configuration);
 
 var app = builder.Build();
 
