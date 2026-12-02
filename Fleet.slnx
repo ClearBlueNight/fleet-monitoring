@@ -8,4 +8,7 @@
     <Project Path="src/Fleet.Infrastructure.Influx/Fleet.Infrastructure.Influx.csproj" />
     <Project Path="src/Fleet.Infrastructure.Redis/Fleet.Infrastructure.Redis.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Fleet.UnitTests/Fleet.UnitTests.csproj" />
+  </Folder>
 </Solution>
