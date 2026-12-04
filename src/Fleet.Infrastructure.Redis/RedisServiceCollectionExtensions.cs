@@ -1,3 +1,4 @@
+using Fleet.Applicaiton.Abstractions;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
@@ -22,6 +23,9 @@ public static class RedisServiceCollectionExtensions
             return ConnectionMultiplexer.Connect(config);
         });
 
+        services.AddSingleton<RedisLiveStateStore>();
+        services.AddSingleton<ILiveStateStore>(sp => sp.GetRequiredService<RedisLiveStateStore>());
+        services.AddSingleton<ILiveStateReader>(sp => sp.GetRequiredService<RedisLiveStateStore>());
         services.AddHealthChecks().AddCheck<RedisHealthCheck>("redis");
         return services;
     }

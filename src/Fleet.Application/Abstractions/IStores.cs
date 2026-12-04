@@ -17,3 +17,9 @@ public interface ITelemetryStore
 {
     Task WriteAsync(Guid companyId, Guid truckId, IReadOnlyList<TruckSample> samples, CancellationToken ct);
 }
+
+public interface ILiveStateReader
+{
+    Task<TruckLiveState?> GetTruckAsync(Guid companyId, Guid truckId, CancellationToken ct);
+    Task<IReadOnlyDictionary<TruckStatus, long>> GetStatusCountsAsync(Guid companyId, CancellationToken ct);
+}

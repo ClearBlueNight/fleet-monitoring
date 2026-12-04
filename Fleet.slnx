@@ -9,6 +9,7 @@
     <Project Path="src/Fleet.Infrastructure.Redis/Fleet.Infrastructure.Redis.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/Fleet.IntegrationTests/Fleet.IntegrationTests.csproj" />
     <Project Path="tests/Fleet.UnitTests/Fleet.UnitTests.csproj" />
   </Folder>
 </Solution>

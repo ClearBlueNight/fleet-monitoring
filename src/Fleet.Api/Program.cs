@@ -11,6 +11,7 @@ builder.Services.AddOpenApi();
 builder.Services.AddRedisInfrastructure(builder.Configuration);
 builder.Services.AddCassandraInfrastructure(builder.Configuration);
 builder.Services.AddInfluxInfrastructure(builder.Configuration);
+builder.Services.AddSingleton(TimeProvider.System);
 
 var app = builder.Build();
 
