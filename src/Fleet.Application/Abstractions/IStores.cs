@@ -1,6 +1,6 @@
 using Fleet.Domain;
 
-namespace Fleet.Applicaiton.Abstractions;
+namespace Fleet.Application.Abstractions;
 
 public sealed record ApplyResult(bool Applied, TruckStatus? PreviousStatus);
 public interface ILiveStateStore

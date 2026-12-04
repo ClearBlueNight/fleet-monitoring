@@ -1,7 +1,7 @@
 using Fleet.Contracts.Ingestion;
 using Fleet.Domain;
 
-namespace Fleet.Applicaiton.Ingestion;
+namespace Fleet.Application.Ingestion;
 
 public static class SampleMapper
 {

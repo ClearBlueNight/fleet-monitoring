@@ -1,6 +1,6 @@
 using Fleet.Domain;
 
-namespace Fleet.Applicaiton.Ingestion;
+namespace Fleet.Application.Ingestion;
 
 public static class SampleValidator
 {

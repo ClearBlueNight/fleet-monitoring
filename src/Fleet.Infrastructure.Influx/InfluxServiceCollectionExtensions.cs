@@ -1,3 +1,4 @@
+using Fleet.Application.Abstractions;
 using InfluxDB3.Client;
 using InfluxDB3.Client.Config;
 using Microsoft.Extensions.Configuration;
@@ -20,6 +21,9 @@ public static class InfluxServiceCollectionExtensions
                 config.Token = o.Token;
             return new InfluxDBClient(config);
         });
+        services.AddSingleton<InfluxTelemetryStore>();
+        services.AddSingleton<ITelemetryStore>(sp => sp.GetRequiredService<InfluxTelemetryStore>());
+        services.AddSingleton<ITelemetryReader>(sp => sp.GetRequiredService<InfluxTelemetryStore>());
 
         services.AddHealthChecks().AddCheck<InfluxHealthCheck>("influxdb");
         return services;

@@ -33,4 +33,5 @@ create_db() {
 
 create_db telemetry 30d
 create_db telemetry_1m 365d
+create_db telemetry_test 7d
 echo "Influx init zavrsen."

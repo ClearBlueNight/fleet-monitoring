@@ -1,6 +1,6 @@
 using System.Globalization;
 using System.Security.Cryptography.X509Certificates;
-using Fleet.Applicaiton.Abstractions;
+using Fleet.Application.Abstractions;
 using Fleet.Domain;
 using StackExchange.Redis;
 

@@ -1,4 +1,4 @@
-using Fleet.Applicaiton.Ingestion;
+using Fleet.Application.Ingestion;
 using Fleet.Domain;
 
 namespace Fleet.UnitTests;

@@ -22,6 +22,8 @@
     <ProjectReference Include="..\..\src\Fleet.Domain\Fleet.Domain.csproj" />
     <ProjectReference Include="..\..\src\Fleet.Application\Fleet.Application.csproj" />
     <ProjectReference Include="..\..\src\Fleet.Infrastructure.Redis\Fleet.Infrastructure.Redis.csproj" />
+    <ProjectReference Include="..\..\src\Fleet.Infrastructure.Cassandra\Fleet.Infrastructure.Cassandra.csproj" />
+    <ProjectReference Include="..\..\src\Fleet.Infrastructure.Influx\Fleet.Infrastructure.Influx.csproj" />
   </ItemGroup>
 
 </Project>

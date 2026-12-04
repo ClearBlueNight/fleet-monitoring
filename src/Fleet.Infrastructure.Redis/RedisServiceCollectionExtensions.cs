@@ -1,4 +1,4 @@
-using Fleet.Applicaiton.Abstractions;
+using Fleet.Application.Abstractions;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;

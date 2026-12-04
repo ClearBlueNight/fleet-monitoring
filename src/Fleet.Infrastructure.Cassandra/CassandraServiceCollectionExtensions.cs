@@ -1,3 +1,4 @@
+using Fleet.Application.Abstractions;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -9,6 +10,9 @@ public static class CassandraServiceCollectionExtensions
     {
         services.Configure<CassandraOptions>(configuration.GetSection(CassandraOptions.SectionName));
         services.AddSingleton<CassandraSessionProvider>();
+        services.AddSingleton<CassandraGpsHistoryStore>();
+        services.AddSingleton<IGpsHistoryStore>(sp => sp.GetRequiredService<CassandraGpsHistoryStore>());
+        services.AddSingleton<IGpsHistoryReader>(sp => sp.GetRequiredService<CassandraGpsHistoryStore>());
         services.AddHealthChecks().AddCheck<CassandraHealthCheck>("cassandra");
         return services;
     }
