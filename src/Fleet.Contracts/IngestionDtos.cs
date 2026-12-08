@@ -15,4 +15,7 @@ public sealed record SampleDto(
 
 public sealed record IngestSamplesRequest(bool IsBackfill, IReadOnlyList<SampleDto> Samples);
 public sealed record RejectedSampleDto(int Index, string Reason);
-public sealed record IngestSamplesResposne(int Accepted, int Duplicate, IReadOnlyList<RejectedSampleDto> Rejected);
+public sealed record IngestSamplesResponse(
+    int Accepted,
+    int SkippedForLiveState,
+    IReadOnlyList<RejectedSampleDto> Rejected);
