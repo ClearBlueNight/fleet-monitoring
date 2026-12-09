@@ -1,3 +1,4 @@
+using Fleet.Api.Endpoints;
 using Fleet.Api.Security;
 using Fleet.Application.Ingestion;
 using Fleet.Contracts.Ingestion;
@@ -58,6 +59,8 @@ app.MapPost("/ingest/v1/vehicles/{truckId:guid}/samples",
         return Results.Accepted(uri: null, value: response); 
     })
     .RequireAuthorization("Ingest");
+
+app.MapDashboardEndpoints();
 
 app.Run();
 
