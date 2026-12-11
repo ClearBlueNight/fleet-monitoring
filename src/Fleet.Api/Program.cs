@@ -23,8 +23,8 @@ builder.Services.AddInfluxInfrastructure(builder.Configuration);
 
 builder.Services.AddSingleton<IngestionService>();
 
-builder.Services.AddSingleton(new ApiKeyDirectory(
-    builder.Configuration.GetSection("ApiKeys").Get<List<ApiKeyEntry>>() ?? []));
+builder.Services.AddSingleton(sp => new ApiKeyDirectory(
+    sp.GetRequiredService<IConfiguration>().GetSection("ApiKeys").Get<List<ApiKeyEntry>>() ?? []));
 builder.Services
     .AddAuthentication(ApiKeyAuthenticationHandler.SchemeName)
     .AddScheme<AuthenticationSchemeOptions, ApiKeyAuthenticationHandler>(
@@ -82,3 +82,5 @@ static Task WriteHealthResponse(HttpContext context, HealthReport report)
  
     return context.Response.WriteAsJsonAsync(body);
 }
+
+public partial class Program { }
