@@ -22,6 +22,7 @@
     <ProjectReference Include="..\..\src\Fleet.Domain\Fleet.Domain.csproj" />
     <ProjectReference Include="..\..\src\Fleet.Application\Fleet.Application.csproj" />
     <ProjectReference Include="..\..\src\Fleet.Contracts\Fleet.Contracts.csproj" />
+    <ProjectReference Include="..\..\src\Fleet.Simulator\Fleet.Simulator.csproj" />
   </ItemGroup>
 
 </Project>
