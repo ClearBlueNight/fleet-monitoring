@@ -13,7 +13,7 @@ public static class SampleValidator
         if(s.EventTime < earliestAllowed) return "too_old";
         if(s.Position.Lat is < -90 or > 90) return "invalid_lat";
         if(s.Position.Lon is < -180 or > 180) return "invalid_lon";
-        if(s.Position.Heading is 0 or > 359) return "invalid_heading";
+        if(s.Position.Heading is < 0 or > 359) return "invalid_heading";
         if(s.SpeedKmh is < 0 or > 200) return "invalid_speed";
         if(s.Engine.TempC is < -40 or > 150) return "invalid_engine_temp";
         if(s.Engine.Rpm is < 0 or > 4000) return "invalid_rpm";

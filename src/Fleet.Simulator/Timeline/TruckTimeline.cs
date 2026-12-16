@@ -1,4 +1,3 @@
-using Fleet.Contracts.Ingestion;
 using Fleet.Simulator.Routes;
 
 namespace Fleet.Simulator.Timeline;
@@ -25,7 +24,8 @@ public sealed record TruckMoment(
     double OdometerKm,
     int LegIndex,
     DateTimeOffset SegmentStart,
-    DateTimeOffset SegmentEnd
+    DateTimeOffset SegmentEnd,
+    int SegmentIndex
 );
 
 public sealed class TruckTimeline
@@ -77,7 +77,8 @@ public sealed class TruckTimeline
             segment.Activity == Activity.Driving ? _cruiseSpeedKmh : 0,
             segment.OdometerAtStartKm + Math.Abs(drivenKm - segment.FromKm),
             segment.LegIndex,
-            segment.Start, segment.End
+            segment.Start, segment.End,
+            index
         );
     }
 

@@ -130,4 +130,27 @@ public class RouteTests
         }
         throw new FileNotFoundException($"data/routes/{name}.json not found above {AppContext.BaseDirectory}");
     }
+
+    [Fact]
+    public void A_bearing_just_west_of_north_rounds_to_0_and_never_to_360()
+    {
+        // The true bearing is about 359.94 degrees, which rounds up to 360.
+        Assert.Equal(0, GeoMath.BearingDegrees(0, 0, 1, -0.001));
+    }
+
+    [Theory]
+    [InlineData("rotterdam-milano")]
+    [InlineData("berlin-warsaw")]
+    [InlineData("madrid-lyon")]
+    [InlineData("vienna-budapest")]
+    public void Every_heading_along_a_real_route_is_a_valid_compass_value(string name)
+    {
+        var route = OsrmRouteLoader.Load(FindRouteFile(name));
+
+        for (var km = 0.0; km <= route.LengthKm; km += 0.01)        // a probe every 10 metres
+        {
+            Assert.InRange(route.PositionAt(km).Heading, 0, 359);
+            Assert.InRange(route.PositionAt(km, reverse: true).Heading, 0, 359);
+        }
+    }
 }
