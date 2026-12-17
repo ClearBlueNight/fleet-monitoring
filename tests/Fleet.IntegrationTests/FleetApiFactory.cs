@@ -13,6 +13,7 @@ public sealed class FleetApiFactory : WebApplicationFactory<Program>
     public const string DashboardKey = "test-dashboard-key";
 
     public Guid CompanyId { get; } = Guid.NewGuid();
+    public string ClockKey { get; } = $"fleet:test:{Guid.NewGuid()}:clock";
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {   
@@ -22,15 +23,16 @@ public sealed class FleetApiFactory : WebApplicationFactory<Program>
         builder.ConfigureAppConfiguration((_, config) => config.AddInMemoryCollection(new Dictionary<string, string?>
         {
             ["Redis:Password"] = password,
-                ["Influx:Database"] = "telemetry_test",
+            ["Redis:SimulationClockKey"] = ClockKey,
+            ["Influx:Database"] = "telemetry_test",
 
-                ["ApiKeys:0:KeyHash"] = Hash(IngestKey),
-                ["ApiKeys:0:CompanyId"] = CompanyId.ToString(),
-                ["ApiKeys:0:Scope"] = "ingest",
+            ["ApiKeys:0:KeyHash"] = Hash(IngestKey),
+            ["ApiKeys:0:CompanyId"] = CompanyId.ToString(),
+            ["ApiKeys:0:Scope"] = "ingest",
 
-                ["ApiKeys:1:KeyHash"] = Hash(DashboardKey),
-                ["ApiKeys:1:CompanyId"] = CompanyId.ToString(),
-                ["ApiKeys:1:Scope"] = "dashboard",
+            ["ApiKeys:1:KeyHash"] = Hash(DashboardKey),
+            ["ApiKeys:1:CompanyId"] = CompanyId.ToString(),
+            ["ApiKeys:1:Scope"] = "dashboard",
         }));
     }
 

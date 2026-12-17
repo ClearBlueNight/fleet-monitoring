@@ -60,6 +60,7 @@ app.MapPost("/ingest/v1/vehicles/{truckId:guid}/samples",
     })
     .RequireAuthorization("Ingest");
 
+app.MapClockEndpoints();
 app.MapDashboardEndpoints();
 
 app.Run();

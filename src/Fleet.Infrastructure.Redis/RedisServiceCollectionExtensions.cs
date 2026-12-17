@@ -26,6 +26,7 @@ public static class RedisServiceCollectionExtensions
         services.AddSingleton<RedisLiveStateStore>();
         services.AddSingleton<ILiveStateStore>(sp => sp.GetRequiredService<RedisLiveStateStore>());
         services.AddSingleton<ILiveStateReader>(sp => sp.GetRequiredService<RedisLiveStateStore>());
+        services.AddSingleton<ISimulationClockStore, RedisSimulationClockStore>();
         services.AddHealthChecks().AddCheck<RedisHealthCheck>("redis");
         return services;
     }
